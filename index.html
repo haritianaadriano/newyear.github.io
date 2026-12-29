@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas & Welcome 2027!</title>
+
+  <style>
+    :root {
+      --bg-dark: #080e1c;
+      --bg-mid: #111b30;
+      --bg-accent: #192b40;
+      --silver: #dce5ef;
+      --silver-light: #f5f8fc;
+      --ice: #a8c5dc;
+      --blue: #79a9c9;
+      --red: #d96b80;
+      --green: #5eaa9c;
+      --glass: rgba(255, 255, 255, 0.055);
+      --glass-border: rgba(220, 230, 242, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #fff;
+      background: linear-gradient(
+        145deg,
+        var(--bg-dark),
+        var(--bg-mid) 55%,
+        var(--bg-accent)
+      );
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3.5rem 1.25rem 2.5rem;
+      user-select: none;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* =========================================
+       1. SUBTLE STAR BACKGROUND
+    ========================================= */
+
+    .stars-background {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .stars-background::before,
+    .stars-background::after {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background-repeat: repeat;
+    }
+
+    .stars-background::before {
+      background-image:
+        radial-gradient(1.5px 1.5px at 40px 60px, #fff 98%, transparent),
+        radial-gradient(1px 1px at 120px 180px, #dce5ef 98%, transparent),
+        radial-gradient(1.5px 1.5px at 200px 100px, #fff 98%, transparent),
+        radial-gradient(1px 1px at 280px 250px, #a8c5dc 98%, transparent),
+        radial-gradient(1.5px 1.5px at 350px 50px, #fff 98%, transparent),
+        radial-gradient(1px 1px at 450px 160px, #dce5ef 98%, transparent);
+
+      background-size: 550px 350px;
+      opacity: 0.55;
+      animation: starsDrift 120s linear infinite;
+    }
+
+    .stars-background::after {
+      background-image:
+        radial-gradient(1px 1px at 80px 120px, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 180px 40px, #dce5ef 98%, transparent),
+        radial-gradient(1px 1px at 250px 200px, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 380px 110px, #a8c5dc 98%, transparent),
+        radial-gradient(1px 1px at 470px 260px, #fff 98%, transparent);
+
+      background-size: 600px 320px;
+      opacity: 0.4;
+      animation: starsTwinkle 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes starsDrift {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(200px, 150px);
+      }
+    }
+
+    @keyframes starsTwinkle {
+      from {
+        opacity: 0.2;
+      }
+      to {
+        opacity: 0.65;
+      }
+    }
+
+    /* =========================================
+       2. FIREWORK CANVAS
+    ========================================= */
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* =========================================
+       3. MAIN CONTENT
+    ========================================= */
+
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 880px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin: 0 auto;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(220, 230, 242, 0.08);
+      border: 1px solid rgba(220, 230, 242, 0.2);
+      color: #dce5ef;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* =========================================
+       4. MAIN TITLE
+    ========================================= */
+
+    h1 {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: clamp(3.5rem, 10vw, 6.5rem);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -3px;
+      text-transform: uppercase;
+
+      background: linear-gradient(
+        110deg,
+        #ffffff 0%,
+        #cbd5e1 35%,
+        #f5f8fc 55%,
+        #a8b9ca 80%,
+        #ffffff 100%
+      );
+
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      filter: drop-shadow(
+        0 5px 18px rgba(200, 215, 230, 0.15)
+      );
+
+      animation: titleShimmer 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleShimmer {
+      from {
+        background-position: 0% center;
+      }
+      to {
+        background-position: 100% center;
+      }
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.3vw, 1.2rem);
+      color: #c3d0df;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* =========================================
+       5. CARDS
+    ========================================= */
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 1.75rem 1.5rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .countdown-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--silver);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      max-width: 600px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1rem 0.5rem;
+    }
+
+    .time-num {
+      font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+      font-weight: 800;
+      color: #f1f5f9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a9bcd0;
+      margin-top: 0.25rem;
+    }
+
+    .celebrate-banner {
+      display: none;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--silver-light);
+      padding: 1rem 0;
+      animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* =========================================
+       6. INTERACTIVE CARDS
+    ========================================= */
+
+    .fun-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .interactive-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .emoji-stage {
+      width: 112px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition:
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.3s ease;
+
+      filter: drop-shadow(
+        0 0 12px rgba(220, 230, 242, 0.2)
+      );
+    }
+
+    .stage-icon {
+      width: 96px;
+      height: 96px;
+      overflow: visible;
+    }
+
+    .tree-icon {
+      height: 112px;
+    }
+
+    .inline-icon {
+      width: 1.15em;
+      height: 1.15em;
+      vertical-align: -0.18em;
+      margin-right: 0.25em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .emoji-stage:hover {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .emoji-stage:active {
+      transform: scale(0.94);
+    }
+
+    .gift-shake {
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-12deg) scale(1.08); }
+      40% { transform: rotate(12deg) scale(1.08); }
+      60% { transform: rotate(-8deg) scale(1.08); }
+      80% { transform: rotate(8deg) scale(1.08); }
+    }
+
+    .wish-output {
+      min-height: 3.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.98rem;
+      color: #dce5ef;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      width: 100%;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       7. BUTTONS
+    ========================================= */
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      padding: 0.75rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #142032;
+      background: linear-gradient(
+        135deg,
+        #e7edf4,
+        #aebdce
+      );
+
+      box-shadow: 0 6px 18px rgba(180, 200, 220, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(180, 200, 220, 0.25);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      color: #ffffff;
+      background: linear-gradient(135deg, #bb6075, #91465e);
+      box-shadow: 0 6px 18px rgba(185, 90, 115, 0.2);
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 9px 22px rgba(185, 90, 115, 0.3);
+    }
+
+    .btn-ice {
+      color: #142032;
+      background: linear-gradient(135deg, #dceaf4, #91b5ce);
+      box-shadow: 0 6px 18px rgba(145, 181, 206, 0.2);
+    }
+
+    .footer-hint {
+      font-size: 0.9rem;
+      color: #a9bcd0;
+      margin-top: 0.5rem;
+    }
+
+    /* =========================================
+       8. RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 520px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .card {
+        padding: 1.4rem 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stars-background"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <main class="container">
+
+    <div class="badge">
+      <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2 8 8h2L6 14h4l-3 5h10l-3-5h4l-4-6h2z"
+          fill="currentColor" stroke="none"/>
+        <path d="M10 19v3h4v-3" stroke="currentColor" fill="none"/>
+      </svg>
+
+      Merry Christmas &amp; Happy Holidays
+
+      <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m12 2 1.5 6.5L20 10l-6.5 1.5L12 18l-1.5-6.5L4 10l6.5-1.5z"
+          fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+
+    <h1>Welcome 2027!</h1>
+
+    <p class="subtitle">
+      Wishing you a cozy, joyful Christmas filled with warmth and laughter,
+      and a sparkling <strong>2027</strong> packed with adventures,
+      good health, and bright moments!
+    </p>
+
+    <!-- COUNTDOWN -->
+
+    <section class="card">
+
+      <div class="countdown-title" id="countdown-heading">
+        Countdown to 2027
+      </div>
+
+      <div class="countdown-grid" id="countdown-grid">
+
+        <div class="time-box">
+          <div class="time-num" id="days">00</div>
+          <div class="time-label">Days</div>
+        </div>
+
+        <div class="time-box">
+          <div class="time-num" id="hours">00</div>
+          <div class="time-label">Hours</div>
+        </div>
+
+        <div class="time-box">
+          <div class="time-num" id="minutes">00</div>
+          <div class="time-label">Minutes</div>
+        </div>
+
+        <div class="time-box">
+          <div class="time-num" id="seconds">00</div>
+          <div class="time-label">Seconds</div>
+        </div>
+
+      </div>
+
+      <div class="celebrate-banner" id="celebrate-banner">
+        HAPPY NEW YEAR 2027!
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="party-btn">
+          Preview 2027 Celebration
+        </button>
+
+        <button class="btn btn-ice" id="music-btn">
+          Play Jingle Bells
+        </button>
+      </div>
+
+    </section>
+
+    <!-- INTERACTIVE SECTIONS -->
+
+    <section class="fun-grid">
+
+      <!-- GIFT BOX -->
+
+      <div class="card interactive-box">
+
+        <h3>
+          <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h18v12H3zM2 5h20v4H2zM11 5v16"
+              stroke="currentColor" fill="none"/>
+            <path d="M12 5C4 5 5 1 8 1c2 0 4 2 4 4Zm0 0c8 0 7-4 4-4-2 0-4 2-4 4Z"
+              stroke="currentColor" fill="none"/>
+          </svg>
+
+          Your 2027 Gift Box
+        </h3>
+
+        <div class="emoji-stage" id="gift-emoji" title="Tap to open!">
+
+          <svg class="stage-icon" viewBox="0 0 96 96"
+            role="img" aria-label="Gift box"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <path d="M12 39h72v47H12z"
+              fill="#c6536a" stroke="#dce5ef" stroke-width="3"
+              stroke-linejoin="round"/>
+
+            <path d="M8 27h80v17H8z"
+              fill="#db7285" stroke="#dce5ef" stroke-width="3"/>
+
+            <path d="M42 27h12v59H42z"
+              fill="#dce5ef"/>
+
+            <path d="M48 27C18 27 18 5 34 7c10 1 14 12 14 20Z"
+              fill="#dce5ef" stroke="#aebdce" stroke-width="2"/>
+
+            <path d="M48 27C78 27 78 5 62 7 52 8 48 19 48 27Z"
+              fill="#dce5ef" stroke="#aebdce" stroke-width="2"/>
+
+          </svg>
+
+        </div>
+
+        <div class="wish-output" id="wish-output">
+          Tap the gift box to unwrap a festive wish for 2027!
+        </div>
+
+        <button class="btn btn-secondary" id="gift-btn">
+          Open Gift
+        </button>
+
+      </div>
+
+      <!-- CHRISTMAS TREE -->
+
+      <div class="card interactive-box">
+
+        <h3>
+          <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 2-5 7h3l-5 7h5l-2 5h8l-2-5h5l-5-7h3z"
+              stroke="currentColor" fill="none"/>
+          </svg>
+
+          Magic Christmas Tree
+        </h3>
+
+        <div class="emoji-stage" id="tree-emoji" title="Tap to sparkle!">
+
+          <svg class="stage-icon tree-icon" viewBox="0 0 96 112"
+            role="img" aria-label="Christmas tree"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <path d="M48 5 29 31h11L20 55h16L10 82h76L60 55h16L56 31h11Z"
+              fill="#398f7e"
+              stroke="#a8c5dc"
+              stroke-width="3"
+              stroke-linejoin="round"/>
+
+            <path d="M41 82h14v23H41z" fill="#936c58"/>
+
+            <path d="m48 1 3 8h8l-6.5 5 2.5 8-7-5-7 5 2.5-8L37 9h8Z"
+              fill="#e4ebf3"/>
+
+            <circle cx="34" cy="51" r="3.5" fill="#d96b80"/>
+            <circle cx="60" cy="67" r="3.5" fill="#dce5ef"/>
+            <circle cx="48" cy="38" r="3.5" fill="#d96b80"/>
+
+          </svg>
+
+        </div>
+
+        <div class="wish-output" id="tree-status">
+          Glow Mode: Silver Moonlight (Tap the tree!)
+        </div>
+
+        <button class="btn" id="firework-btn">
+          Launch Sky Rocket
+        </button>
+
+      </div>
+
+    </section>
+
+    <p class="footer-hint">
+      Tip: Click or tap anywhere in the sky to launch custom fireworks!
+    </p>
+
+  </main>
+
+  <script>
+
+    /* =========================================
+       1. COUNTDOWN TO 2027
+    ========================================= */
+
+    const target2027 = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minsEl = document.getElementById("minutes");
+    const secsEl = document.getElementById("seconds");
+
+    const countdownGrid = document.getElementById("countdown-grid");
+    const celebrateBanner = document.getElementById("celebrate-banner");
+    const countdownHeading = document.getElementById("countdown-heading");
+    const partyBtn = document.getElementById("party-btn");
+
+    let partyMode = false;
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = target2027 - now;
+
+      if (diff <= 0 || partyMode) {
+
+        countdownGrid.style.display = "none";
+        celebrateBanner.style.display = "block";
+
+        countdownHeading.textContent = partyMode && diff > 0
+          ? "Celebration Preview Mode!"
+          : "Midnight Has Arrived!";
+
+        return;
+      }
+
+      countdownGrid.style.display = "grid";
+      celebrateBanner.style.display = "none";
+
+      countdownHeading.textContent = "Countdown to 2027";
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = pad(d);
+      hoursEl.textContent = pad(h);
+      minsEl.textContent = pad(m);
+      secsEl.textContent = pad(s);
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    partyBtn.addEventListener("click", () => {
+
+      partyMode = !partyMode;
+
+      partyBtn.textContent = partyMode
+        ? "Back to Countdown"
+        : "Preview 2027 Celebration";
+
+      updateCountdown();
+
+      if (partyMode) {
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => launchRandomFirework(), i * 220);
+        }
+      }
+
+    });
+
+
+    /* =========================================
+       2. MYSTERY GIFT
+    ========================================= */
+
+    const wishes = [
+      "May 2027 bring you unexpected joy, cozy nights, and big wins!",
+      "Ho Ho Ho! Santa checked the list twice — 2027 is officially your lucky year!",
+      "Wishing you endless warm cocoa, good vibes, and peaceful mornings!",
+      "New year, bold dreams! May every goal you chase in 2027 shine bright!",
+      "May your Christmas be merry and your 2027 soundtrack be pure happiness!",
+      "Sending you a pocketful of luck, great health, and unforgettable trips in 2027!",
+      "May your holidays be sweeter than Christmas cookies and brighter than fireworks!",
+      "Cheers to leaving worries behind in 2026 and welcoming magic in 2027!"
+    ];
+
+    const giftEmoji = document.getElementById("gift-emoji");
+    const giftBtn = document.getElementById("gift-btn");
+    const wishOutput = document.getElementById("wish-output");
+
+    let lastWishIndex = -1;
+
+    function openGift() {
+
+      giftEmoji.classList.remove("gift-shake");
+
+      void giftEmoji.offsetWidth;
+
+      giftEmoji.classList.add("gift-shake");
+
+      let idx;
+
+      do {
+        idx = Math.floor(Math.random() * wishes.length);
+      } while (idx === lastWishIndex);
+
+      lastWishIndex = idx;
+
+      wishOutput.textContent = wishes[idx];
+
+      const rect = giftEmoji.getBoundingClientRect();
+
+      createExplosion(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+        42
+      );
+
+    }
+
+    giftEmoji.addEventListener("click", openGift);
+    giftBtn.addEventListener("click", openGift);
+
+
+    /* =========================================
+       3. MAGIC CHRISTMAS TREE
+    ========================================= */
+
+    const treeEmoji = document.getElementById("tree-emoji");
+    const treeStatus = document.getElementById("tree-status");
+
+    const treeModes = [
+      {
+        label: "Silver Moonlight",
+        glow: "rgba(220, 230, 242, 0.65)"
+      },
+      {
+        label: "Winter Rose",
+        glow: "rgba(217, 107, 128, 0.65)"
+      },
+      {
+        label: "Northern Lights",
+        glow: "rgba(94, 170, 156, 0.65)"
+      },
+      {
+        label: "Frosted Ice Blue",
+        glow: "rgba(121, 169, 201, 0.7)"
+      }
+    ];
+
+    let treeModeIndex = 0;
+
+    treeEmoji.addEventListener("click", () => {
+
+      treeModeIndex = (treeModeIndex + 1) % treeModes.length;
+
+      const mode = treeModes[treeModeIndex];
+
+      treeEmoji.style.filter =
+        `drop-shadow(0 0 22px ${mode.glow})`;
+
+      treeStatus.textContent = `Glow Mode: ${mode.label}`;
+
+      const rect = treeEmoji.getBoundingClientRect();
+
+      createExplosion(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+        26
+      );
+
+    });
+
+    document.getElementById("firework-btn").addEventListener("click", () => {
+      launchRandomFirework();
+      launchRandomFirework();
+    });
+
+
+    /* =========================================
+       4. WEB AUDIO - JINGLE BELLS
+    ========================================= */
+
+    const musicBtn = document.getElementById("music-btn");
+
+    let audioCtx = null;
+    let isPlayingTune = false;
+
+    const notes = {
+      C5: 523.25,
+      D5: 587.33,
+      E5: 659.25,
+      F5: 698.46,
+      G5: 783.99
+    };
+
+    const jingleMelody = [
+      ["E5", 0.22], ["E5", 0.22], ["E5", 0.44],
+      ["E5", 0.22], ["E5", 0.22], ["E5", 0.44],
+      ["E5", 0.22], ["G5", 0.22], ["C5", 0.30],
+      ["D5", 0.16], ["E5", 0.65],
+      ["F5", 0.22], ["F5", 0.22], ["F5", 0.28],
+      ["F5", 0.18], ["F5", 0.22], ["E5", 0.22],
+      ["E5", 0.22], ["E5", 0.16], ["E5", 0.22],
+      ["D5", 0.22], ["D5", 0.22], ["E5", 0.22],
+      ["D5", 0.42], ["G5", 0.55]
+    ];
+
+    musicBtn.addEventListener("click", () => {
+
+      if (isPlayingTune) return;
+
+      if (!audioCtx) {
+        audioCtx = new (
+          window.AudioContext || window.webkitAudioContext
+        )();
+      }
+
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      isPlayingTune = true;
+
+      musicBtn.textContent = "Playing Jingle Bells...";
+
+      let time = audioCtx.currentTime + 0.05;
+
+      jingleMelody.forEach(([note, duration]) => {
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "triangle";
+
+        osc.frequency.setValueAtTime(notes[note], time);
+
+        gain.gain.setValueAtTime(0.001, time);
+
+        gain.gain.exponentialRampToValueAtTime(
+          0.18,
+          time + 0.03
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+          0.001,
+          time + duration - 0.02
+        );
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(time);
+        osc.stop(time + duration);
+
+        time += duration;
+
+      });
+
+      const totalMs =
+        (time - audioCtx.currentTime) * 1000;
+
+      setTimeout(() => {
+
+        isPlayingTune = false;
+
+        musicBtn.textContent = "Play Jingle Bells";
+
+      }, totalMs);
+
+    });
+
+
+    /* =========================================
+       5. CANVAS SNOWFALL + FIREWORKS
+    ========================================= */
+
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+
+    });
+
+
+    /* Snowflakes */
+
+    const flakes = Array.from({ length: 110 }, () => ({
+
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.8 + 1,
+      speedY: Math.random() * 1.1 + 0.5,
+      swayOffset: Math.random() * Math.PI * 2,
+      opacity: Math.random() * 0.6 + 0.3
+
+    }));
+
+
+    /* Firework particles and rockets */
+
+    const particles = [];
+    const rockets = [];
+
+    const colors = [
+      "#dce5ef",
+      "#a8c5dc",
+      "#ffffff",
+      "#8eb8d4",
+      "#d96b80",
+      "#9bb9c8",
+      "#c5d5e3"
+    ];
+
+
+    function createExplosion(x, y, count = 55) {
+
+      const baseColor =
+        colors[Math.floor(Math.random() * colors.length)];
+
+      for (let i = 0; i < count; i++) {
+
+        const angle =
+          (Math.PI * 2 * i) / count +
+          (Math.random() - 0.5) * 0.3;
+
+        const speed = Math.random() * 5.2 + 1.5;
+
+        particles.push({
+
+          x,
+          y,
+
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+
+          alpha: 1,
+
+          decay: Math.random() * 0.015 + 0.012,
+
+          color: Math.random() > 0.3
+            ? baseColor
+            : colors[Math.floor(Math.random() * colors.length)],
+
+          size: Math.random() * 2.6 + 1.5
+
+        });
+
+      }
+
+    }
+
+
+    function launchRandomFirework() {
+
+      const startX =
+        Math.random() * (width * 0.8) + width * 0.1;
+
+      const targetY =
+        Math.random() * (height * 0.45) + height * 0.1;
+
+      rockets.push({
+
+        x: startX,
+        y: height,
+
+        targetY,
+
+        vy: -(Math.random() * 3 + 7.5),
+
+        vx: (Math.random() - 0.5) * 2.2,
+
+        color: colors[Math.floor(Math.random() * colors.length)]
+
+      });
+
+    }
+
+
+    /* Launch fireworks by clicking the sky */
+
+    document.addEventListener("click", (e) => {
+
+      if (
+        e.target.closest("button") ||
+        e.target.closest(".emoji-stage")
+      ) {
+        return;
+      }
+
+      createExplosion(
+        e.clientX,
+        e.clientY,
+        50
+      );
+
+    });
+
+
+    /* Periodic automatic fireworks */
+
+    setInterval(() => {
+
+      const is2027 =
+        Date.now() >= target2027 || partyMode;
+
+      if (is2027 || Math.random() < 0.45) {
+        launchRandomFirework();
+      }
+
+    }, 1100);
+
+
+    /* Animation loop */
+
+    function animate() {
+
+      ctx.clearRect(0, 0, width, height);
+
+
+      /* Snowflakes */
+
+      for (const f of flakes) {
+
+        f.y += f.speedY;
+
+        f.swayOffset += 0.015;
+
+        f.x += Math.sin(f.swayOffset) * 0.45;
+
+        if (f.y > height + 5) {
+
+          f.y = -5;
+          f.x = Math.random() * width;
+
+        }
+
+        if (f.x > width + 5) f.x = -5;
+        if (f.x < -5) f.x = width + 5;
+
+        ctx.beginPath();
+
+        ctx.arc(
+          f.x,
+          f.y,
+          f.r,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle =
+          `rgba(255, 255, 255, ${f.opacity})`;
+
+        ctx.fill();
+
+      }
+
+
+      /* Rockets */
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+
+        const r = rockets[i];
+
+        r.x += r.vx;
+        r.y += r.vy;
+
+        r.vy += 0.06;
+
+        ctx.beginPath();
+
+        ctx.arc(
+          r.x,
+          r.y,
+          3,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle = r.color;
+        ctx.fill();
+
+        if (r.y <= r.targetY || r.vy >= 0) {
+
+          createExplosion(r.x, r.y, 60);
+
+          rockets.splice(i, 1);
+
+        }
+
+      }
+
+
+      /* Firework particles */
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+
+        const p = particles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += 0.065;
+        p.vx *= 0.985;
+
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+
+          particles.splice(i, 1);
+          continue;
+
+        }
+
+        ctx.globalAlpha = p.alpha;
+
+        ctx.beginPath();
+
+        ctx.arc(
+          p.x,
+          p.y,
+          p.size,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle = p.color;
+
+        ctx.fill();
+
+      }
+
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(animate);
+
+    }
+
+    animate();
+
+  </script>
+
+</body>
+</html>
+```
